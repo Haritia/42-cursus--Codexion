@@ -1,4 +1,4 @@
-""" library here goes all importation
+/* library here goes all importation
 External function authorized
 pthread_create, pthread_join, pthread_mutex_init,
 pthread_mutex_lock,
@@ -10,5 +10,4 @@ pthread_cond_broadcast, pthread_cond_destroy,
 gettimeofday, clock_gettime,
 usleep, write, malloc, free, printf, fprintf,
 strcmp, strlen, atoi, memset
-
-""" 
+*/
