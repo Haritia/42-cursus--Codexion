@@ -6,7 +6,7 @@
 /*   By: haranivo <haranivo@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 06:08:27 by haranivo          #+#    #+#             */
-/*   Updated: 2026/12/30 07:01:46 by haranivo         ###   ########.fr       */
+/*   Updated: 2026/12/30 13:04:01 by haranivo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <stdio.h>
 # include <stdlib.h>
+# include <limits.h>
 # include <string.h>
 # include <pthread.h>
 
@@ -43,7 +44,11 @@ typedef struct s_coders
     long    **add_dongle;
 }   t_coders;
 
-/* 2. Les prototypes de tes fonctions */
-void	*routine(void *arg);
+// All functions use in parsing.
+int _isdigit(char c);
+int _isnumber(char *str);
+long _atol(char *str);
+int _ispositive(int argc, char **argv);
+int arg_parse(int argc, char **argv, t_arguments *args);
 
-#endif
+# endif

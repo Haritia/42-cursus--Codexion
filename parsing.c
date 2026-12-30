@@ -6,7 +6,7 @@
 /*   By: haranivo <haranivo@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 06:11:14 by haranivo          #+#    #+#             */
-/*   Updated: 2026/12/30 10:55:11 by haranivo         ###   ########.fr       */
+/*   Updated: 2026/12/30 13:16:33 by haranivo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,7 @@ long _atol(char *str)
 	}
 	return (nbr);
 }
+
 int _ispositive(int argc, char **argv)
 {
 	int i = 1;
@@ -58,11 +59,12 @@ int _ispositive(int argc, char **argv)
 			printf("Error: Invalid number format: %s\n", argv[i]);
 			return (1);
 		}
-		if (argv[i][0] == '-')
-			{
-				printf("Error: Negative number not allowed: %s\n", argv[i]);
-				return (1);
-			}
+		int num = atoi(argv[i]);
+		if (num < 0 || atoi(argv[1]) == 0)
+		{
+			printf("Error: Invalid number: %s in argv[%d]\n", argv[i], i);
+			return (1);
+		}
 		i++;
 	}
 	return (0);
