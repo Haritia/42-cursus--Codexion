@@ -5,82 +5,95 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: haranivo <haranivo@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/28 12:00:00 by haranivo          #+#    #+#             */
-/*   Updated: 2026/12/30 12:00:00 by haranivo         ###   ########.fr       */
+/*   Created: 2026/12/30 06:11:14 by haranivo          #+#    #+#             */
+/*   Updated: 2026/12/30 07:05:16 by haranivo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+
 #include "codexion.h"
 
-static int	ft_str_is_number(char *str)
+int _isdigit(char c)
 {
-	int	i;
+	if (c >= '0' && c <= '9')
+	    return (1);
+	return (0);
+}
 
-	if (!str || !str[0])
-		return (0);
+int _isnumber(char *str)
+{
+	int i;
+
 	i = 0;
 	while (str[i])
 	{
-		if (str[i] < '0' || str[i] > '9')
+		if (!_isdigit(str[i]))
 			return (0);
 		i++;
 	}
 	return (1);
 }
 
-static long	ft_atol(char *str)
+long _atol(char *str)
 {
-	long	result;
+	long	nbr;
 	int		i;
 
-	result = 0;
+	nbr = 0;
 	i = 0;
-	while (str[i])
+    if (_isnumber(str) == 0)
+    {
+        printf("Error: Invalid number format: %s\n", str);
+        return (-1);
+    }
+    if (str[0] == '-')
+    {
+        printf("Error: Negative number not allowed: %s\n", str);
+        return (-1);
+    }
+	while (str[i] >= '0' && str[i] <= '9')
 	{
-		result = result * 10 + (str[i] - '0');
-		if (result > 2147483647)
-			return (-1);
+		nbr = nbr * 10 + (str[i] - '0');
 		i++;
 	}
-	return (result);
+	return (nbr);
 }
 
-static int	fill_rules(char **argv, t_rules *rules)
+int arg_parse(int argc, char **argv, t_arguments *args)
 {
-	rules->nb_coders = (int)ft_atol(argv[1]);
-	rules->time_to_burnout = ft_atol(argv[2]);
-	rules->time_to_compile = ft_atol(argv[3]);
-	rules->time_to_debug = ft_atol(argv[4]);
-	rules->time_to_refactor = ft_atol(argv[5]);
-	rules->nb_compiles = (int)ft_atol(argv[6]);
-	rules->dongle_cooldown = ft_atol(argv[7]);
-	if (strcmp(argv[8], "fifo") == 0)
-		rules->scheduler = FIFO;
+    if (argc != 9)
+    {
+        printf("Usage: %s <number_of_coders> <time_to_burnout> <time_to_compile> <time_to_debug> <time_to_refactor> <number_of_compiles_required> <dongle_cooldown> <scheduler>\n", argv[0]);
+        return (1);
+    }
+
+    args->nb_coders = atoi(argv[1]);
+    args->time_to_burnout = _atol(argv[2]);
+    args->time_to_compile = _atol(argv[3]);
+    args->time_to_debug = _atol(argv[4]);
+    args->time_to_refactor = _atol(argv[5]);
+    args->nb_compiles = atoi(argv[6]);
+    args->dongle_cooldown = _atol(argv[7]);
+    if (strcmp(argv[8], "fifo") == 0)
+		args->scheduler = FIFO;
 	else if (strcmp(argv[8], "edf") == 0)
-		rules->scheduler = EDF;
+		args->scheduler = EDF;
 	else
-		return (1);
-	if (rules->nb_coders < 1 || rules->time_to_burnout < 0)
-		return (1);
-	if (rules->time_to_compile < 0 || rules->time_to_debug < 0)
-		return (1);
-	if (rules->time_to_refactor < 0 || rules->nb_compiles < 0)
-		return (1);
-	return (0);
+		return (-1);
+    return (0);
 }
 
-int	parse_args(int argc, char **argv, t_rules *rules)
+int	main(int argc, char **argv)
 {
-	int	i;
+	t_arguments	rules;
 
-	if (argc != 9)
-		return (1);
-	i = 1;
-	while (i <= 7)
+	if (arg_parse(argc, argv, &rules) != 0)
 	{
-		if (!ft_str_is_number(argv[i]))
-			return (1);
-		i++;
+		printf("Error\n");
+		return (1);
 	}
-	return (fill_rules(argv, rules));
+	printf("nb_coders = %d\n", rules.nb_coders);
+	printf("time_to_burnout = %ld\n", rules.time_to_burnout);
+	printf("scheduler = %i\n", rules.scheduler);
+	return (0);
 }
