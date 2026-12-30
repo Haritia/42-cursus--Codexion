@@ -40,14 +40,28 @@ typedef struct s_info
     char	*message;
 }	t_info;
 
+void *print_message(void *n)
+{
+	t_info info = *(t_info *)n;
+	printf("Le thread %d a dit: %s", info.id, info.message);
+	return (NULL);
+}
+
 int	main(void)
 {
 	pthread_t	fil;
 
-    	int	a;
+	int	a;
+	t_info info;
+	info.id = 1;
+	info.message = "Hello";
 
 	a = 1024;
+	printf("exo12.1\n");
 	pthread_create(&fil, NULL, fn_add_number, &a);
+    pthread_join(fil, NULL);
+	printf("exo12.2\n");
+	pthread_create(&fil, NULL, print_message, &info);
     pthread_join(fil, NULL);
 	printf("Le thread est fini\n");
 	return (0);
