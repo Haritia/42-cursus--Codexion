@@ -12,24 +12,24 @@
 
 typedef struct s_argumets
 {
-    long    number_of_coders;
-    long    time_to_burnout;
-    long    time_to_compile;
-    long    time_to_debug;
-    long    time_to_refactor;
-    long    number_of_compiles_required;
-    long    dongle_cooldown;
-    t_enum  scheduler;
-}           t_arguments;
+	long	number_of_coders;
+	long	time_to_burnout;
+	long	time_to_compile;
+	long	time_to_debug;
+	long	time_to_refactor;
+	long	number_of_compiles_required;
+	long	dongle_cooldown;
+	t_enum	scheduler;
+}			t_arguments;
 
 typedef struct s_enum
 {
-    char    *FIFO;
-    char    *EDF;
-}           t_enum;
+	char	*FIFO;
+	char	*EDF;
+}			t_enum;
 
 typedef struct s_coders
 {
-    int     ID;
-    long    **add_dongle;
-}           t_coders;
+	int		ID;
+	long	**add_dongle;
+}			t_coders;

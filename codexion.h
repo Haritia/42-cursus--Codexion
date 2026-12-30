@@ -6,7 +6,7 @@
 /*   By: haranivo <haranivo@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 06:08:27 by haranivo          #+#    #+#             */
-/*   Updated: 2026/12/30 13:04:01 by haranivo         ###   ########.fr       */
+/*   Updated: 2026/12/30 20:51:56 by haranivo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@
 # include <stdlib.h>
 # include <limits.h>
 # include <string.h>
+# include <unistd.h>
+# include <sys/time.h>
 # include <pthread.h>
 
 typedef enum s_scheduler
@@ -37,12 +39,20 @@ typedef struct s_arguments
     t_scheduler	scheduler;
 }   t_arguments;
 
-
-typedef struct s_coders
+typedef struct s_coder
 {
-    int     ID;
-    long    **add_dongle;
-}   t_coders;
+    int             id;
+    long long       start;
+    pthread_mutex_t dongle;
+    t_arguments     *args;
+}   t_coder;
+
+typedef struct s_dongle
+{
+    int             id;
+    pthread_mutex_t state;
+}   t_dongle;
+
 
 // All functions use in parsing.
 int _isdigit(char c);
