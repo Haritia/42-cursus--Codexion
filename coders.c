@@ -6,7 +6,7 @@
 /*   By: haranivo <haranivo@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 15:41:46 by haranivo          #+#    #+#             */
-/*   Updated: 2026/12/30 21:02:06 by haranivo         ###   ########.fr       */
+/*   Updated: 2026/12/31 09:38:54 by haranivo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,9 +38,9 @@ void	*coders(void *arg)
 
 int	main(int argc, char **argv)
 {
-	pthread_t	thread;
-	t_coder		coder;
-	t_arguments rules;
+	pthread_t		thread;
+	t_coder			coder;
+	t_arguments		rules;
 
 	if (arg_parse(argc, argv, &rules) != 0)
 		return (1);

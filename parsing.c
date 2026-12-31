@@ -6,7 +6,7 @@
 /*   By: haranivo <haranivo@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 06:11:14 by haranivo          #+#    #+#             */
-/*   Updated: 2026/12/30 20:42:57 by haranivo         ###   ########.fr       */
+/*   Updated: 2026/12/31 09:34:47 by haranivo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,8 +76,7 @@ int	arg_parse(int argc, char **argv, t_arguments *args)
 {
 	if (argc != 9)
 	{
-		printf("Usage: %s <number_of_coders><time_to_burnout><time_to_compile><time_to_debug><time_to_refactor><number_of_compiles_required><dongle_cooldown><scheduler>\n ",
-				argv[0]);
+		printf("Error: invalid arguments\n");
 		return (1);
 	}
 	if (_ispositive(argc, argv) != 0)
