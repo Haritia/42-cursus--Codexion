@@ -6,7 +6,7 @@
 /*   By: haranivo <haranivo@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 15:41:46 by haranivo          #+#    #+#             */
-/*   Updated: 2026/12/31 10:19:27 by haranivo         ###   ########.fr       */
+/*   Updated: 2027/01/02 14:28:47 by haranivo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ long	get_time_ms(void)
 	return (tv.tv_sec * 1000 + tv.tv_usec / 1000);
 }
 
-void	*coder_create(t_arguments args)
+void	*coder_init(t_arguments args)
 {
 	t_coder	*coders;
 	int		i;
